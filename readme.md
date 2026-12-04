@@ -73,7 +73,7 @@ Alternatively, extract the downloaded ZIP file.
 **2. Navigate to the project directory.**
 
 ```bash
-cd deliverpro
+cd cd deliverable-review-tracker
 ```
 
 **3. Install dependencies.**
