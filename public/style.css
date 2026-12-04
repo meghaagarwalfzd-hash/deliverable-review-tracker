@@ -1,0 +1,422 @@
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+:root {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --panel-2: #f1f5f9;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --green: #10b981;
+  --green-bg: #ecfdf5;
+  --orange: #f59e0b;
+  --orange-bg: #fffbeb;
+  --red: #ef4444;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   TOPBAR (Header) FIX
+   ========================================= */
+.topbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Icon alignment fixed */
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.logo svg {
+  width: 22px;
+  height: 22px;
+}
+
+.topbar h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* =========================================
+   STATS BAR
+   ========================================= */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 32px 40px 24px 40px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+/* =========================================
+   MAIN LAYOUT & PANELS
+   ========================================= */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 0 40px 24px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start; /* Panels ki height barabar nahi hogi */
+}
+
+.panel.full {
+  padding: 0 40px 60px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  margin-top: 21px;
+}
+
+.panel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+.panel-icon.dev { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+.panel-icon.rev { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+.panel-icon.all { background: linear-gradient(135deg, #10b981, #059669); }
+
+.panel h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.panel-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* =========================================
+   FORM ELEMENTS
+   ========================================= */
+form label {
+  display: block;
+  margin-bottom: 20px;
+}
+
+form label span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+form input, form textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+form input:focus, form textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: white;
+  width: 100%;
+}
+
+.btn.primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn.approve {
+  background: var(--panel);
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+.btn.approve:hover { background: var(--green-bg); }
+
+.btn.changes {
+  background: var(--panel);
+  color: var(--orange);
+  border: 1px solid var(--orange);
+}
+.btn.changes:hover { background: var(--orange-bg); }
+
+/* =========================================
+   CARDS & LISTS (Fixing Layout)
+   ========================================= */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Grid fix: Cards ek line me equal height ke honge */
+.list.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Force equal height */
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+  word-wrap: break-word;
+}
+
+.card a {
+  color: var(--primary);
+  font-size: 0.85rem;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 12px;
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+
+.card a:hover { text-decoration: underline; }
+
+.card p.summary {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  line-height: 1.5;
+  flex-grow: 1; /* Pushes the footer down */
+}
+
+/* Card Footer (Badges & Feedback) */
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* =========================================
+   BADGES & FEEDBACK
+   ========================================= */
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  width: fit-content;
+}
+
+.badge.Pending { background: var(--panel-2); color: var(--text-muted); border: 1px solid var(--border); }
+.badge.Approved { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge.changes-requested { background: var(--orange-bg); color: var(--orange); border: 1px solid rgba(245, 158, 11, 0.3); }
+
+.feedback {
+  padding: 12px;
+  border-left: 3px solid var(--primary);
+  background: #eef2ff;
+  font-size: 0.85rem;
+  color: #3730a3;
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* =========================================
+   REVIEW ACTIONS (Inputs & Buttons)
+   ========================================= */
+.review-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.review-actions textarea {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  resize: vertical;
+}
+
+.review-actions .btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.review-actions .btn-group .btn {
+  flex: 1;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 1024px) {
+  .stats { grid-template-columns: repeat(2, 1fr); padding: 24px; }
+  .layout { grid-template-columns: 1fr; padding: 0 24px 24px; }
+  .panel.full { padding: 0 24px 40px; }
+  .topbar { padding: 16px 24px; }
+}
+
+@media (max-width: 768px) {
+  .stats { grid-template-columns: 1fr; padding: 16px; gap: 12px; }
+  .stat { flex-direction: row; justify-content: space-between; align-items: center; padding: 16px; }
+  .stat-value { margin-top: 0; font-size: 1.5rem; }
+  
+  .layout, .panel.full { padding: 0 16px 24px; }
+  .topbar { padding: 12px 16px; }
+  .logo { width: 36px; height: 36px; }
+  .logo svg { width: 18px; height: 18px; }
+  
+  .list.grid { grid-template-columns: 1fr; }
+  .review-actions .btn-group { flex-direction: column; }
+}
