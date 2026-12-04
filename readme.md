@@ -65,7 +65,7 @@ deliverpro/
 **1. Clone the repository or download the project ZIP.**
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/meghaagarwalfzd-hash/deliverable-review-tracker.git
 ```
 
 Alternatively, extract the downloaded ZIP file.
